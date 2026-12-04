@@ -1,10 +1,29 @@
 # CarbonX
 
-### Industrial Carbon Twin · Interactive Decarbonization Explorer
+**Industrial Carbon Twin · Interactive Decarbonization Explorer**
 
-**Project version: 2026.12.1**
+**Project version: 2026.11.21**
 
 [**Explore the website**](https://xilin-z.github.io/CarbonX/) · [**GitHub repository**](https://github.com/xilin-z/CarbonX)
+
+![AI-generated concept illustration of a steelworks, capture equipment, and a CO2 transport line](assets/readme/steelworks-carbon-capture-ai.webp)
+
+*Figure 1. Steelworks carbon-capture concept. Source: Xilin Zheng, AI-generated illustration supplied by the project author. The plant layout is conceptual; numerical results are available in the interactive simulator.*
+
+## Contents
+
+- [Project overview](#project-overview)
+- [Carbon and CCUS context](#carbon-and-ccus-context)
+- [Explore the platform](#explore-the-platform)
+- [Quick start](#quick-start)
+- [User guide](#user-guide)
+- [Methodology](#methodology)
+- [Analyst and research features](#analyst-and-research-features)
+- [Run locally](#run-locally)
+- [Troubleshooting](#troubleshooting)
+- [References and image credits](#references-and-image-credits)
+
+## Project overview
 
 **Follow the carbon from industrial source to storage, and explore what different decarbonization choices change.**
 
@@ -13,6 +32,16 @@ CarbonX is an interactive web prototype that connects a conceptual industrial pl
 The project makes carbon flows visible and connects them to decisions: where emissions arise, how much CO₂ is captured, how much is avoided, and how financial assumptions change the apparent attractiveness of a pathway. It supports classroom presentations, independent learning, and exploratory scenario analysis.
 
 > **Current release:** a standalone frontend preview. Plant data, emission factors, technology costs, and geological scenery are illustrative. Results are conditional model calculations; the prototype has not been validated as a facility inventory, reservoir model, or investment assessment.
+
+## Carbon and CCUS context
+
+CarbonX follows carbon through industrial production, capture, compression, transport, and storage or utilization. The wider CCUS system also connects power, heating, and atmospheric carbon removal. The reference graphic below introduces that wider context; CarbonX's current quantitative template focuses on an illustrative steel plant.
+
+![CCUS and Net Zero infographic showing industrial capture, compression, transport, utilization, and geological storage](assets/readme/ccus-net-zero-wilkes.webp)
+
+*Figure 2. “CCUS & Net Zero.” Image credit: **Dr Mathew Dennis Wilkes**. The same graphic appears as Figure 1, “Explaining CCUS,” on p. 13 of the UK Department for Energy Security and Net Zero's **Carbon Capture, Usage and Storage: A Vision to Establish a Competitive Market** (2023). [Official report page](https://www.gov.uk/government/publications/carbon-capture-usage-and-storage-a-vision-to-establish-a-competitive-market) · [Figure in the report](https://assets.publishing.service.gov.uk/media/6594718a579941000d35a7bf/carbon-capture-usage-and-storage-vision-to-establish-a-competitive-market.pdf#page=13).*
+
+The graphic includes direct air capture and bioenergy with CCS. These provide context for discussing carbon removal; they are outside the current plant simulation. Capturing fossil CO₂ at a stack and removing atmospheric CO₂ require different accounting.
 
 ## Explore the platform
 
@@ -109,9 +138,82 @@ Use the energy/carbon flow diagram to trace **GWh/year** or **Mt CO₂e/year**. 
 
 Monte Carlo uses seeded, independently sampled triangular variations around selected assumptions. Percentiles and category frequencies describe those assumed distributions; they are not calibrated confidence intervals or observed project success rates. In the scatter plot, **Positive**, **Baseline**, and **Redline** are display categories based on modeled NPV and IRR.
 
-## Methods and interpretation
+## Methodology
 
-CarbonX combines deterministic carbon and energy accounting, scenario analysis, a linear deployment ramp over 2025–2050, simplified techno-economic analysis, one-at-a-time sensitivity analysis, and Monte Carlo simulation. Numerical outputs come from the calculation engines; the optional analyst interface explains their results.
+CarbonX uses **scenario analysis and simulation** to connect physical carbon flows with the timing and costs of industrial decarbonization. Its methods are implemented in the embedded JavaScript engines in [index.html](index.html). The external graphics in this README support explanation and design context; they do not supply the demo's numerical parameters.
+
+### 1. Define the system boundary and reference case
+
+The reference is an illustrative BF–BOF steel plant producing 2.0 Mt of steel annually, with scaling for conceptual sites. The model separates direct plant emissions, an electricity supply-mix emissions proxy, and the energy required for capture and compression. Where the chain extension is applied, it also tracks transport loss, utilization routing, and storage retention.
+
+The business-as-usual reference disables added efficiency, electrification, and CCS measures and uses the template electricity mix. It provides a counterfactual for comparing interventions within the same plant context.
+
+### 2. Compare decarbonization scenarios
+
+Users test business as usual, cleaner electricity, CCS-led deployment, electrification and efficiency, or an integrated pathway. Adjustable inputs include the electricity mix, process efficiency, eligible heating electrification, capture rate, capture energy penalty, and storage retention.
+
+For a controlled comparison, hold plant size, evaluation year, and unrelated assumptions constant while changing the intervention of interest. Avoided emissions are the difference between the baseline and scenario under the applicable accounting boundary:
+
+$$
+E_{\mathrm{avoided},t}
+= E_{\mathrm{BAU},t} - E_{\mathrm{scenario},t}.
+$$
+
+This comparison accounts for the electricity needed to operate capture equipment. Gross captured CO₂ therefore differs from net avoided emissions.
+
+### 3. Simulate deployment through time
+
+The model evaluates annual pathways from **2025 to 2050**. A user-selected start year and deployment duration define a linear ramp from the reference configuration toward the selected interventions. Efficiency gains, electrification, cleaner power shares, and capture deployment evolve with that ramp.
+
+This makes timing visible: two cases with similar eventual technology settings can accumulate different emissions and cash flows if deployment begins at different dates or takes longer.
+
+### 4. Calculate project cash flows
+
+Simplified techno-economic analysis connects capture, transport, storage, utilization, and energy upgrades to assumed capital and operating costs. Annual cash flow combines hypothetical receipts and savings, operating expenditure, investment, and subsidies:
+
+$$
+CF_t
+= \mathrm{Receipts}_t + \mathrm{Savings}_t
+- \mathrm{OPEX}_t - \mathrm{CAPEX}_t
++ \mathrm{Subsidy}_t.
+$$
+
+Here, “receipts” excludes savings, so the two terms are counted once. The interface's **Revenue + savings** series combines them. NPV discounts those annual cash flows to the 2025 base year:
+
+$$
+\mathrm{NPV}
+= \sum_{t=2025}^{2050}
+\frac{CF_t}{(1+r)^{t-2025}},
+$$
+
+where $r$ is the selected discount rate, initially 8%. The model also calculates IRR, undiscounted payback, and cost-per-tonne indicators. Its cash-flow horizon excludes tax, debt financing, inflation, and terminal value.
+
+### 5. Examine sensitivity and uncertainty
+
+**One-at-a-time sensitivity analysis** varies individual assumptions around the current case to identify which inputs most affect NPV.
+
+**Monte Carlo simulation** varies selected physical and financial inputs using seeded, independent triangular multipliers. Users choose 250, 500, or 1,000 trials and an uncertainty range. The resulting distributions summarize how outcomes change under those assumed variations. The distributions have not been fitted to observed project data, and their percentiles are not empirical confidence intervals.
+
+### 6. Communicate results through flows and a 3D scene
+
+The interactive scene links equipment inspection to carbon-accounting outputs. Sankey-style diagrams show the magnitude and direction of energy or carbon flows in separate unit-consistent views. Guided comparisons help users connect changes in plant operation to residual emissions, capture energy, storage assumptions, and costs.
+
+The supplied reference collage below brings together two examples of communicating complex systems: an industrial energy-flow diagram and an interactive climate-policy simulator.
+
+![Reference collage: Forum Energii industrial energy-flow Sankey diagram above an En-ROADS simulator screenshot](assets/readme/sankey-enroads-reference-collage.webp)
+
+*Figure 3. External reference visuals, in the composite screenshot supplied by the project author.*
+
+- **Upper panel — industrial energy flows:** Marcin Dusiło / **Forum Energii** (2024), “Sankey diagram of energy flows in industry,” Figure 13, p. 15, in *Industrial decarbonisation: where to begin for Poland?* [Publication](https://www.forum-energii.eu/en/industrial-decarbonisation-where-to-begin-for-poland) · [Original interactive chart on Flourish](https://public.flourish.studio/story/2649202/).
+- **Lower panel — scenario interface:** **En-ROADS Climate Solutions Simulator**. The matching screenshot is published on **Ivey Business School's Net Zero Lab** page. [Screenshot source page](https://www.ivey.uwo.ca/sustainability/impact-labs/net-zero-lab/) · [Matching image](https://www.ivey.uwo.ca/media/xnhff5dv/microsoftteams-image-1.png?format=jpeg&width=1110) · [En-ROADS documentation and developer credits](https://docs.climateinteractive.org/projects/en-roads/en/latest/).
+
+These panels are external reference material. En-ROADS is a separate global climate simulator; CarbonX does not run its model or generate its temperature results. The collage's Chinese feature labels describe broader design ideas, including Scope 3 and lifecycle accounting; implemented coverage is defined by CarbonX's system boundary above.
+
+### 7. Keep calculation and explanation traceable
+
+Numerical results are produced by deterministic calculation engines. The analyst interface explains structured outputs, with a labeled template fallback in the public preview. The saved Flashpoint workflow provides exploratory research context; its current snapshot contains no usable stakeholder answer sets. These research records are not a validation dataset for the physical or financial model.
+
+### Reading outputs and recognizing limits
 
 | Item | Interpretation |
 | --- | --- |
@@ -156,6 +258,9 @@ There is no dependency-installation or build step for this frontend. Some previe
 | --- | --- |
 | [index.html](index.html) | Standalone wrapper with embedded Home, Map, 3D Plant, and Scenario and Finance pages, calculation engines, styles, and visual assets. |
 | [README.md](README.md) | Project overview and usage guide. |
+| [assets/readme/](assets/readme/) | Three supplied README images, with attribution in their captions and the reference list below. |
+
+Keep the **assets/readme/** folder beside **README.md** when uploading this documentation to GitHub, so its relative image links resolve.
 
 The internal page names are embedded resources, not separate deployed HTML files. Navigate through the website rather than constructing URLs such as `/twin.html`.
 
@@ -169,12 +274,26 @@ The internal page names are embedded resources, not separate deployed HTML files
 | An input is rejected | Enter a complete number within its displayed range. Invalid edits retain the last valid scenario. |
 | A research button only shows a message | This is the standalone preview; live research and imports need the separate server application. |
 
-## References and data provenance
+## References and image credits
+
+### Scientific background
 
 The website's CCUS explanation draws on the following background sources. **The demo's numerical coefficients are illustrative placeholders, not values validated by these publications.**
 
 1. Intergovernmental Panel on Climate Change (IPCC). (2005). *Carbon Dioxide Capture and Storage*. B. Metz, O. Davidson, H. de Coninck, M. Loos, and L. Meyer (Eds.). Cambridge University Press. [Official report](https://www.ipcc.ch/report/carbon-dioxide-capture-and-storage/).
 2. Bui, M., et al. (2018). Carbon capture and storage (CCS): the way forward. *Energy & Environmental Science, 11*, 1062–1176. Royal Society of Chemistry. [https://doi.org/10.1039/C7EE02342A](https://doi.org/10.1039/C7EE02342A).
+
+### Image sources
+
+3. Zheng, X. (n.d.). *Steelworks carbon-capture concept* [AI-generated illustration]. Image supplied by the project author; Figure 1 in this README.
+4. Department for Energy Security and Net Zero. (2023, December 20). *Carbon Capture, Usage and Storage: A Vision to Establish a Competitive Market*. Figure 1, “Explaining CCUS,” p. 13; graphic titled “CCUS & Net Zero,” credited to **Dr Mathew Dennis Wilkes**. [Official publication](https://www.gov.uk/government/publications/carbon-capture-usage-and-storage-a-vision-to-establish-a-competitive-market). Shown as Figure 2 in this README.
+5. Dusiło, M. (2024). *Industrial decarbonisation: where to begin for Poland?* Forum Energii. Figure 13, “Sankey diagram of energy flows in industry,” p. 15. [Publication](https://www.forum-energii.eu/en/industrial-decarbonisation-where-to-begin-for-poland) · [Report PDF](https://www.forum-energii.eu/en/download/download/industrial-decarbonisation-where-to-begin-for-poland#page=15) · [Interactive chart](https://public.flourish.studio/story/2649202/). The Flourish story credits Marcin Dusiło and is dated October 10, 2024. Shown in the upper panel of Figure 3.
+6. Ivey Business School, Centre for Building Sustainable Value. (n.d.). *Net Zero Lab* [Webpage containing an En-ROADS screenshot]. [Source page](https://www.ivey.uwo.ca/sustainability/impact-labs/net-zero-lab/) · [Matching screenshot](https://www.ivey.uwo.ca/media/xnhff5dv/microsoftteams-image-1.png?format=jpeg&width=1110). Shown in the lower panel of Figure 3.
+7. Chikofsky, J., et al. (2026). *En-ROADS User Guide*. Climate Interactive. [Documentation](https://docs.climateinteractive.org/projects/en-roads/en/latest/). Developer credits name Climate Interactive, Ventana Systems, the UMass Lowell Climate Change Initiative, and MIT Sloan. This documents the external simulator shown in Figure 3.
+
+Online image sources were checked on **December 4, 2026**. The supplied images are preserved with their visible logos and credits. Figures 2 and 3 are attributed third-party material; Figure 1 is the author's AI-generated concept illustration.
+
+### Model data provenance
 
 The embedded readiness dataset identifies its source as **US_CCUS_Commercial_Readiness_50_States.xlsx** and includes 50 state records and 100 regional records. It is user-supplied screening material whose underlying evidence has not been independently audited. The workbook itself is not included in this repository. Conceptual plant locations, scenario outputs, and financial results are separate illustrative model content.
 
