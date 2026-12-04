@@ -2,7 +2,7 @@
 
 **Industrial Carbon Twin · Interactive Decarbonization Explorer**
 
-**Project version: 2026.11.21**
+**Project version: 2026.12.1**
 
 [**Explore the website**](https://xilin-z.github.io/CarbonX/) · [**GitHub repository**](https://github.com/xilin-z/CarbonX)
 
