@@ -6,7 +6,7 @@
 
 [**Explore the website**](https://xilin-z.github.io/CarbonX/) · [**GitHub repository**](https://github.com/xilin-z/CarbonX)
 
-![AI-generated concept illustration of a steelworks, capture equipment, and a CO2 transport line](assets/readme/steelworks-carbon-capture-ai.webp)
+![AI-generated concept illustration of a steelworks, capture equipment, and a CO2 transport line](steelworks-carbon-capture-ai.webp)
 
 *Figure 1. Steelworks carbon-capture concept. Source: Xilin Zheng, AI-generated illustration supplied by the project author. The plant layout is conceptual; numerical results are available in the interactive simulator.*
 
@@ -37,7 +37,7 @@ The project makes carbon flows visible and connects them to decisions: where emi
 
 CarbonX follows carbon through industrial production, capture, compression, transport, and storage or utilization. The wider CCUS system also connects power, heating, and atmospheric carbon removal. The reference graphic below introduces that wider context; CarbonX's current quantitative template focuses on an illustrative steel plant.
 
-![CCUS and Net Zero infographic showing industrial capture, compression, transport, utilization, and geological storage](assets/readme/ccus-net-zero-wilkes.webp)
+![CCUS and Net Zero infographic showing industrial capture, compression, transport, utilization, and geological storage](ccus-net-zero-wilkes.webp)
 
 *Figure 2. “CCUS & Net Zero.” Image credit: **Dr Mathew Dennis Wilkes**. The same graphic appears as Figure 1, “Explaining CCUS,” on p. 13 of the UK Department for Energy Security and Net Zero's **Carbon Capture, Usage and Storage: A Vision to Establish a Competitive Market** (2023). [Official report page](https://www.gov.uk/government/publications/carbon-capture-usage-and-storage-a-vision-to-establish-a-competitive-market) · [Figure in the report](https://assets.publishing.service.gov.uk/media/6594718a579941000d35a7bf/carbon-capture-usage-and-storage-vision-to-establish-a-competitive-market.pdf#page=13).*
 
@@ -142,13 +142,19 @@ Monte Carlo uses seeded, independently sampled triangular variations around sele
 
 CarbonX uses **scenario analysis and simulation** to connect physical carbon flows with the timing and costs of industrial decarbonization. Its methods are implemented in the embedded JavaScript engines in [index.html](index.html). The external graphics in this README support explanation and design context; they do not supply the demo's numerical parameters.
 
-### 1. Define the system boundary and reference case
+### 1. Carbon and Energy Accounting
 
 The reference is an illustrative BF–BOF steel plant producing 2.0 Mt of steel annually, with scaling for conceptual sites. The model separates direct plant emissions, an electricity supply-mix emissions proxy, and the energy required for capture and compression. Where the chain extension is applied, it also tracks transport loss, utilization routing, and storage retention.
 
 The business-as-usual reference disables added efficiency, electrification, and CCS measures and uses the template electricity mix. It provides a counterfactual for comparing interventions within the same plant context.
 
-### 2. Compare decarbonization scenarios
+The industrial Sankey diagram below provides an external reference for tracing energy inputs, conversion processes, and end uses. It is drawn from Forum Energii's analysis of Polish industry. CarbonX uses its own illustrative plant assumptions for calculation.
+
+![Original Forum Energii Sankey diagram showing industrial energy inputs, transformations, and end uses](forum-energii-industrial-energy-flows.jpg)
+
+*Figure 3. “Sankey diagram of energy flows in industry.” Source: **Marcin Dusiło / Forum Energii** (2024), *Industrial decarbonisation: where to begin for Poland?*, Figure 13, p. 15. This file is the original embedded image extracted from the official report, at 2041 × 1036 pixels. [Publication](https://www.forum-energii.eu/en/industrial-decarbonisation-where-to-begin-for-poland) · [Original figure in the report](https://www.forum-energii.eu/en/download/download/industrial-decarbonisation-where-to-begin-for-poland#page=15) · [Linked interactive story](https://public.flourish.studio/story/2649202/).*
+
+### 2. Scenario Analysis
 
 Users test business as usual, cleaner electricity, CCS-led deployment, electrification and efficiency, or an integrated pathway. Adjustable inputs include the electricity mix, process efficiency, eligible heating electrification, capture rate, capture energy penalty, and storage retention.
 
@@ -160,6 +166,14 @@ E_{\mathrm{avoided},t}
 $$
 
 This comparison accounts for the electricity needed to operate capture equipment. Gross captured CO₂ therefore differs from net avoided emissions.
+
+The En-ROADS screenshot below provides an external example of an interface that connects adjustable assumptions with visible scenario outcomes.
+
+![Original En-ROADS screenshot showing energy supply, greenhouse gas emissions, policy controls, and a temperature scenario](enroads-climate-simulator.jpg)
+
+*Figure 4. **En-ROADS Climate Solutions Simulator**. Screenshot source: **Matthew Lynch / Ivey Business School** (April 25, 2022), “Ivey climate event uses innovative simulator to chart the course to net zero.” [Original article](https://www.ivey.uwo.ca/sustainability/news/2022/04/latest-ivey-climate-event-uses-innovative-simulator-to-chart-the-course-to-net-zero/) · [Original image file](https://www.ivey.uwo.ca/media/nprf5ua1/en-roads-full-image-resized.jpg) · [Simulator documentation and developer credits](https://docs.climateinteractive.org/projects/en-roads/en/latest/).*
+
+En-ROADS is an external global climate simulator developed by Climate Interactive and partners. The temperature result in Figure 4 belongs to that external example; CarbonX calculates illustrative plant-level scenarios and does not run the En-ROADS model.
 
 ### 3. Simulate deployment through time
 
@@ -197,17 +211,6 @@ where $r$ is the selected discount rate, initially 8%. The model also calculates
 ### 6. Communicate results through flows and a 3D scene
 
 The interactive scene links equipment inspection to carbon-accounting outputs. Sankey-style diagrams show the magnitude and direction of energy or carbon flows in separate unit-consistent views. Guided comparisons help users connect changes in plant operation to residual emissions, capture energy, storage assumptions, and costs.
-
-The supplied reference collage below brings together two examples of communicating complex systems: an industrial energy-flow diagram and an interactive climate-policy simulator.
-
-![Reference collage: Forum Energii industrial energy-flow Sankey diagram above an En-ROADS simulator screenshot](assets/readme/sankey-enroads-reference-collage.webp)
-
-*Figure 3. External reference visuals, in the composite screenshot supplied by the project author.*
-
-- **Upper panel — industrial energy flows:** Marcin Dusiło / **Forum Energii** (2024), “Sankey diagram of energy flows in industry,” Figure 13, p. 15, in *Industrial decarbonisation: where to begin for Poland?* [Publication](https://www.forum-energii.eu/en/industrial-decarbonisation-where-to-begin-for-poland) · [Original interactive chart on Flourish](https://public.flourish.studio/story/2649202/).
-- **Lower panel — scenario interface:** **En-ROADS Climate Solutions Simulator**. The matching screenshot is published on **Ivey Business School's Net Zero Lab** page. [Screenshot source page](https://www.ivey.uwo.ca/sustainability/impact-labs/net-zero-lab/) · [Matching image](https://www.ivey.uwo.ca/media/xnhff5dv/microsoftteams-image-1.png?format=jpeg&width=1110) · [En-ROADS documentation and developer credits](https://docs.climateinteractive.org/projects/en-roads/en/latest/).
-
-These panels are external reference material. En-ROADS is a separate global climate simulator; CarbonX does not run its model or generate its temperature results. The collage's Chinese feature labels describe broader design ideas, including Scope 3 and lifecycle accounting; implemented coverage is defined by CarbonX's system boundary above.
 
 ### 7. Keep calculation and explanation traceable
 
@@ -258,9 +261,12 @@ There is no dependency-installation or build step for this frontend. Some previe
 | --- | --- |
 | [index.html](index.html) | Standalone wrapper with embedded Home, Map, 3D Plant, and Scenario and Finance pages, calculation engines, styles, and visual assets. |
 | [README.md](README.md) | Project overview and usage guide. |
-| [assets/readme/](assets/readme/) | Three supplied README images, with attribution in their captions and the reference list below. |
+| [steelworks-carbon-capture-ai.webp](steelworks-carbon-capture-ai.webp) | Author-supplied AI-generated concept illustration; Figure 1. |
+| [ccus-net-zero-wilkes.webp](ccus-net-zero-wilkes.webp) | CCUS reference graphic credited to Dr Mathew Dennis Wilkes; Figure 2. |
+| [forum-energii-industrial-energy-flows.jpg](forum-energii-industrial-energy-flows.jpg) | Original Forum Energii energy-flow graphic from its report; Figure 3. |
+| [enroads-climate-simulator.jpg](enroads-climate-simulator.jpg) | Original En-ROADS screenshot published by Ivey Business School; Figure 4. |
 
-Keep the **assets/readme/** folder beside **README.md** when uploading this documentation to GitHub, so its relative image links resolve.
+The four README image files are stored beside **README.md** at the repository root. Keep their filenames unchanged so the relative image links resolve.
 
 The internal page names are embedded resources, not separate deployed HTML files. Navigate through the website rather than constructing URLs such as `/twin.html`.
 
@@ -287,11 +293,11 @@ The website's CCUS explanation draws on the following background sources. **The 
 
 3. Zheng, X. (n.d.). *Steelworks carbon-capture concept* [AI-generated illustration]. Image supplied by the project author; Figure 1 in this README.
 4. Department for Energy Security and Net Zero. (2023, December 20). *Carbon Capture, Usage and Storage: A Vision to Establish a Competitive Market*. Figure 1, “Explaining CCUS,” p. 13; graphic titled “CCUS & Net Zero,” credited to **Dr Mathew Dennis Wilkes**. [Official publication](https://www.gov.uk/government/publications/carbon-capture-usage-and-storage-a-vision-to-establish-a-competitive-market). Shown as Figure 2 in this README.
-5. Dusiło, M. (2024). *Industrial decarbonisation: where to begin for Poland?* Forum Energii. Figure 13, “Sankey diagram of energy flows in industry,” p. 15. [Publication](https://www.forum-energii.eu/en/industrial-decarbonisation-where-to-begin-for-poland) · [Report PDF](https://www.forum-energii.eu/en/download/download/industrial-decarbonisation-where-to-begin-for-poland#page=15) · [Interactive chart](https://public.flourish.studio/story/2649202/). The Flourish story credits Marcin Dusiło and is dated October 10, 2024. Shown in the upper panel of Figure 3.
-6. Ivey Business School, Centre for Building Sustainable Value. (n.d.). *Net Zero Lab* [Webpage containing an En-ROADS screenshot]. [Source page](https://www.ivey.uwo.ca/sustainability/impact-labs/net-zero-lab/) · [Matching screenshot](https://www.ivey.uwo.ca/media/xnhff5dv/microsoftteams-image-1.png?format=jpeg&width=1110). Shown in the lower panel of Figure 3.
-7. Chikofsky, J., et al. (2026). *En-ROADS User Guide*. Climate Interactive. [Documentation](https://docs.climateinteractive.org/projects/en-roads/en/latest/). Developer credits name Climate Interactive, Ventana Systems, the UMass Lowell Climate Change Initiative, and MIT Sloan. This documents the external simulator shown in Figure 3.
+5. Dusiło, M. (2024). *Industrial decarbonisation: where to begin for Poland?* Forum Energii. Figure 13, “Sankey diagram of energy flows in industry,” p. 15. [Publication](https://www.forum-energii.eu/en/industrial-decarbonisation-where-to-begin-for-poland) · [Report PDF](https://www.forum-energii.eu/en/download/download/industrial-decarbonisation-where-to-begin-for-poland#page=15) · [Linked interactive story](https://public.flourish.studio/story/2649202/). The original embedded report image is reproduced as Figure 3 in this README.
+6. Lynch, M. (2022, April 25). *Ivey climate event uses innovative simulator to chart the course to net zero*. Ivey Business School, Centre for Building Sustainable Value. [Original article](https://www.ivey.uwo.ca/sustainability/news/2022/04/latest-ivey-climate-event-uses-innovative-simulator-to-chart-the-course-to-net-zero/) · [Original screenshot](https://www.ivey.uwo.ca/media/nprf5ua1/en-roads-full-image-resized.jpg). Screenshot reproduced as Figure 4 in this README.
+7. Chikofsky, J., et al. (2026). *En-ROADS User Guide*. Climate Interactive. [Documentation](https://docs.climateinteractive.org/projects/en-roads/en/latest/). Developer credits name Climate Interactive, Ventana Systems, the UMass Lowell Climate Change Initiative, and MIT Sloan. This documents the external simulator shown in Figure 4.
 
-Online image sources were checked on **December 4, 2026**. The supplied images are preserved with their visible logos and credits. Figures 2 and 3 are attributed third-party material; Figure 1 is the author's AI-generated concept illustration.
+Online image sources were checked on **December 4, 2026**. Figure 3 was extracted directly from the official PDF, and Figure 4 was downloaded from Ivey's original image URL. Figures 2–4 are attributed third-party material; Figure 1 is the author's AI-generated concept illustration.
 
 ### Model data provenance
 
