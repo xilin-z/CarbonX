@@ -160,10 +160,9 @@ Users test business as usual, cleaner electricity, CCS-led deployment, electrifi
 
 For a controlled comparison, hold plant size, evaluation year, and unrelated assumptions constant while changing the intervention of interest. Avoided emissions are the difference between the baseline and scenario under the applicable accounting boundary:
 
-$$
-E_{\mathrm{avoided},t}
-= E_{\mathrm{BAU},t} - E_{\mathrm{scenario},t}.
-$$
+```math
+E_{\mathrm{avoided},t} = E_{\mathrm{BAU},t} - E_{\mathrm{scenario},t}
+```
 
 This comparison accounts for the electricity needed to operate capture equipment. Gross captured CO₂ therefore differs from net avoided emissions.
 
@@ -185,20 +184,15 @@ This makes timing visible: two cases with similar eventual technology settings c
 
 Simplified techno-economic analysis connects capture, transport, storage, utilization, and energy upgrades to assumed capital and operating costs. Annual cash flow combines hypothetical receipts and savings, operating expenditure, investment, and subsidies:
 
-$$
-CF_t
-= \mathrm{Receipts}_t + \mathrm{Savings}_t
-- \mathrm{OPEX}_t - \mathrm{CAPEX}_t
-+ \mathrm{Subsidy}_t.
-$$
+```math
+CF_t = \mathrm{Receipts}_t + \mathrm{Savings}_t - \mathrm{OPEX}_t - \mathrm{CAPEX}_t + \mathrm{Subsidy}_t
+```
 
 Here, “receipts” excludes savings, so the two terms are counted once. The interface's **Revenue + savings** series combines them. NPV discounts those annual cash flows to the 2025 base year:
 
-$$
-\mathrm{NPV}
-= \sum_{t=2025}^{2050}
-\frac{CF_t}{(1+r)^{t-2025}},
-$$
+```math
+\mathrm{NPV} = \sum_{t=2025}^{2050} \frac{CF_t}{(1+r)^{t-2025}}
+```
 
 where $r$ is the selected discount rate, initially 8%. The model also calculates IRR, undiscounted payback, and cost-per-tonne indicators. Its cash-flow horizon excludes tax, debt financing, inflation, and terminal value.
 
