@@ -34,8 +34,7 @@ The project makes carbon flows visible and connects them to decisions: where emi
 
 ### Video 1: Where Does Carbon Go?
 
-[**▶ Play the project introduction — 1:03**] https://github.com/user-attachments/assets/b72ed36e-30d5-4aa2-9201-313e575bea36
-
+[**▶ Play the project introduction — 1:03**](https://xilin-z.github.io/CarbonX/Part1_Intro_to_WhereDoesCarbonGo.mp4)
 
 The opening clip introduces the project's carbon question and the CCUS chain. Watch it before exploring how the website represents emissions, capture, and storage.
 
