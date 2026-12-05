@@ -4,7 +4,7 @@
 
 **Project version: 2026.12.1**
 
-[**Explore the website**](https://xilin-z.github.io/CarbonX/) · [**GitHub repository**](https://github.com/xilin-z/CarbonX)
+[**Explore the website**](https://xilin-z.github.io/CarbonX/) · [**Watch the introduction**](#video-1-where-does-carbon-go) · [**GitHub repository**](https://github.com/xilin-z/CarbonX)
 
 ![AI-generated concept illustration of a steelworks, capture equipment, and a CO2 transport line](steelworks-carbon-capture-ai.webp)
 
@@ -12,12 +12,13 @@
 
 ## Contents
 
-- [Project overview](#project-overview)
+- [Project overview and introduction video](#project-overview)
 - [Carbon and CCUS context](#carbon-and-ccus-context)
-- [Explore the platform](#explore-the-platform)
+- [Explore the platform and website walkthrough](#explore-the-platform)
 - [Quick start](#quick-start)
 - [User guide](#user-guide)
 - [Methodology](#methodology)
+- [California and Massachusetts: CCUS comparison](#california-and-massachusetts-ccus-comparison)
 - [Analyst and research features](#analyst-and-research-features)
 - [Run locally](#run-locally)
 - [Troubleshooting](#troubleshooting)
@@ -30,6 +31,14 @@
 CarbonX is an interactive web prototype that connects a conceptual industrial plant, carbon accounting, geographic screening, and project economics. Using an illustrative steel plant, it helps users investigate how energy efficiency, low-carbon electricity, electrification, and carbon capture, utilization, and storage (CCUS) affect emissions, energy demand, and costs.
 
 The project makes carbon flows visible and connects them to decisions: where emissions arise, how much CO₂ is captured, how much is avoided, and how financial assumptions change the apparent attractiveness of a pathway. It supports classroom presentations, independent learning, and exploratory scenario analysis.
+
+### Video 1: Where Does Carbon Go?
+
+[**▶ Play the project introduction — 1:03**](https://xilin-z.github.io/CarbonX/Part1_Intro_to_WhereDoesCarbonGo.mp4)
+
+The opening clip introduces the project's carbon question and the CCUS chain. Watch it before exploring how the website represents emissions, capture, and storage.
+
+[Repository copy](Part1_Intro_to_WhereDoesCarbonGo.mp4)
 
 > **Current release:** a standalone frontend preview. Plant data, emission factors, technology costs, and geological scenery are illustrative. Results are conditional model calculations; the prototype has not been validated as a facility inventory, reservoir model, or investment assessment.
 
@@ -55,6 +64,16 @@ Use the navigation bar at the top of the [website](https://xilin-z.github.io/Car
 | **Scenario and Finance** | Editable physical and financial assumptions, annual cash flows, NPV, IRR, payback, sensitivity analysis, Monte Carlo simulations, and PDF reporting. |
 
 The current plant template represents a blast furnace–basic oxygen furnace (**BF–BOF**) pathway, with a reference output of **2.0 million tonnes of steel per year**. Selected conceptual locations can scale that template. Other industrial sectors are discussed in the introduction, but they are not separately calibrated plant models in this release.
+
+### Video 2: Website walkthrough
+
+[**▶ Play the recorded website walkthrough — 2:06**](https://xilin-z.github.io/CarbonX/carbon_Website_intro.mp4)
+
+This recorded tour shows the illustrative 3D plant and the scenario and finance controls. Follow the equipment view, then see how changes to energy, capture, costs, policy assumptions, and timing are entered into the interface.
+
+Open the [live website](https://xilin-z.github.io/CarbonX/) alongside the video to try the controls yourself. The quick start and detailed user guide below provide the operating steps.
+
+[Repository copy](carbon_Website_intro.mp4)
 
 ## Quick start
 
@@ -226,6 +245,18 @@ The embedded views are prototype snapshots. In particular, the dedicated **Scena
 
 The model excludes a full lifecycle inventory, upstream Scope 3 emissions, CO₂ transport/injection energy, detailed grid dispatch, and reservoir constraints. Cost and policy inputs are assumptions, including any monetized avoided emissions; they do not establish eligibility for actual tax credits or carbon credits.
 
+## California and Massachusetts: CCUS comparison
+
+### Video 3: Closing comparison
+
+[**▶ Play the California–Massachusetts comparison — 0:30**](https://xilin-z.github.io/CarbonX/Closing_CA_vs_MA.mp4)
+
+The closing clip compares the California and Massachusetts contexts presented in the project, focusing on how geology, permitting, and policy frame different decarbonization options.
+
+Use it as a discussion of the evidence needed to move from a conceptual pathway to a specific site. This regional discussion accompanies the prototype; the current calculation engine continues to use the illustrative BF–BOF plant assumptions described in Methodology.
+
+[Repository copy](Closing_CA_vs_MA.mp4)
+
 ## Analyst and research features
 
 | Feature | Availability in the public preview |
@@ -259,8 +290,13 @@ There is no dependency-installation or build step for this frontend. Some previe
 | [ccus-net-zero-wilkes.webp](ccus-net-zero-wilkes.webp) | CCUS reference graphic credited to Dr Mathew Dennis Wilkes; Figure 2. |
 | [forum-energii-industrial-energy-flows.jpg](forum-energii-industrial-energy-flows.jpg) | Original Forum Energii energy-flow graphic from its report; Figure 3. |
 | [enroads-climate-simulator.jpg](enroads-climate-simulator.jpg) | Original En-ROADS screenshot published by Ivey Business School; Figure 4. |
+| [Part1_Intro_to_WhereDoesCarbonGo.mp4](Part1_Intro_to_WhereDoesCarbonGo.mp4) | Project introduction and carbon pathways · 1:03. |
+| [carbon_Website_intro.mp4](carbon_Website_intro.mp4) | Recorded website walkthrough · 2:06. |
+| [Closing_CA_vs_MA.mp4](Closing_CA_vs_MA.mp4) | Closing regional comparison · 0:30. |
 
 The four README image files are stored beside **README.md** at the repository root. Keep their filenames unchanged so the relative image links resolve.
+
+The three video files are also stored at the repository root. The play links open the hosted MP4 clips; the repository-copy links provide an alternative route to the same files. Watch them in order for a **3:39** overview, or open an individual clip in its relevant section.
 
 The internal page names are embedded resources, not separate deployed HTML files. Navigate through the website rather than constructing URLs such as `/twin.html`.
 
@@ -296,6 +332,10 @@ Online image sources were checked on **December 4, 2026**. Figure 3 was extracte
 ### Model data provenance
 
 The embedded readiness dataset identifies its source as **US_CCUS_Commercial_Readiness_50_States.xlsx** and includes 50 state records and 100 regional records. It is user-supplied screening material whose underlying evidence has not been independently audited. The workbook itself is not included in this repository. Conceptual plant locations, scenario outputs, and financial results are separate illustrative model content.
+
+### Project video credits
+
+The three project-supplied videos are linked in their corresponding sections: the introduction, website walkthrough, and closing California–Massachusetts comparison. Their durations were checked against the supplied files. The walkthrough records the prototype's interface; its displayed quantities remain subject to the model boundary and assumptions above.
 
 ---
 
